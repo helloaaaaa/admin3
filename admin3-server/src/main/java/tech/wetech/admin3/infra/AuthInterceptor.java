@@ -30,7 +30,6 @@ public class AuthInterceptor implements HandlerInterceptor {
   @Override
   public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
     if (request.getHeader("Authorization") == null) {
-      log.warn("Request uri {} {} is unauthorized", request.getMethod(), request.getRequestURI());
       throw new BusinessException(CommonResultStatus.UNAUTHORIZED);
     }
     String token = request.getHeader("Authorization").replace("Bearer", "").trim();

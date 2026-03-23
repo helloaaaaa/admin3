@@ -74,7 +74,6 @@ const submitForm = (formEl: FormInstance | undefined) => {
         router.push('/');
         basicStore.setUserinfo(res.data);
       });
-
     } else {
       ElMessage.error('登录失败');
       return false;

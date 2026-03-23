@@ -42,12 +42,11 @@ public class UserCredential extends BaseEntity {
 
   public boolean doCredentialMatch(String credential) {
     try {
-      //TODO 未实现其他登录方式
       if (this.getIdentityType() != IdentityType.PASSWORD || !SecurityUtil.md5(identifier, credential).equals(this.getCredential())) {
         return false;
       }
     } catch (NoSuchAlgorithmException e) {
-      throw new BusinessException(CommonResultStatus.FAIL, "密码加密失败：" + e.getMessage());
+      return false;
     }
     return true;
   }
