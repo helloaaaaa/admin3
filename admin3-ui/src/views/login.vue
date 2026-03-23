@@ -73,6 +73,8 @@ const submitForm = (formEl: FormInstance | undefined) => {
         localStorage.setItem('token', res.data.token);
         router.push('/');
         basicStore.setUserinfo(res.data);
+      }).catch(() => {
+        // 错误已在request拦截器中处理
       });
 
     } else {

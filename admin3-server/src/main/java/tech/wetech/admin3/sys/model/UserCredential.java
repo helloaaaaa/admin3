@@ -42,8 +42,12 @@ public class UserCredential extends BaseEntity {
 
   public boolean doCredentialMatch(String credential) {
     try {
-      //TODO 未实现其他登录方式
-      if (this.getIdentityType() != IdentityType.PASSWORD || !SecurityUtil.md5(identifier, credential).equals(this.getCredential())) {
+      // 检查身份类型是否为密码登录，避免NPE
+      if (this.getIdentityType() == null || !IdentityType.PASSWORD.equals(this.getIdentityType())) {
+        return false;
+      }
+      // 验证密码是否匹配
+      if (!SecurityUtil.md5(this.identifier, credential).equals(this.getCredential())) {
         return false;
       }
     } catch (NoSuchAlgorithmException e) {

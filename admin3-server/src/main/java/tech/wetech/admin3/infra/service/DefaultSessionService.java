@@ -40,7 +40,7 @@ public class DefaultSessionService implements SessionService {
   @Override
   public UserinfoDTO login(String username, String password) {
     UserCredential credential = userCredentialRepository.findCredential(username, PASSWORD)
-      .orElseThrow(() -> new UserException(CommonResultStatus.UNAUTHORIZED, "密码不正确"));
+      .orElseThrow(() -> new UserException(CommonResultStatus.UNAUTHORIZED, "用户不存在或密码不正确"));
     if (credential.doCredentialMatch(password)) {
       User user = credential.getUser();
       if (user.isLocked()) {
@@ -53,7 +53,7 @@ public class DefaultSessionService implements SessionService {
       DomainEventPublisher.instance().publish(new UserLoggedIn(userinfo, getClientIP()));
       return userinfo;
     } else {
-      throw new UserException(CommonResultStatus.UNAUTHORIZED, "密码不正确");
+      throw new UserException(CommonResultStatus.UNAUTHORIZED, "用户不存在或密码不正确");
     }
   }
 

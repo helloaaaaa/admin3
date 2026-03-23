@@ -48,7 +48,8 @@ public class UserController {
   @PutMapping("/{userId}")
   public ResponseEntity<User> updateUser(@PathVariable Long userId, @RequestBody @Valid UpdateUserRequest request) {
     Organization organization = organizationService.findOrganization(request.organizationId());
-    return ResponseEntity.ok(userService.updateUser(userId, request.avatar(), request.gender(), User.State.NORMAL, organization));
+    User existingUser = userService.findUserById(userId);
+    return ResponseEntity.ok(userService.updateUser(userId, request.avatar(), request.gender(), existingUser.getState(), organization));
   }
 
   @RequiresPermissions("user:update")

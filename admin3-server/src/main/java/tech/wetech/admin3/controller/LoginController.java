@@ -25,14 +25,14 @@ public class LoginController {
   }
 
   @PostMapping("/login")
-  private ResponseEntity<UserinfoDTO> login(@RequestBody @Valid LoginRequest request) {
+  public ResponseEntity<UserinfoDTO> login(@RequestBody @Valid LoginRequest request) {
     return ResponseEntity.ok(sessionService.login(request.username(), request.password()));
   }
 
   @SecurityRequirement(name = "bearerAuth")
   @PostMapping("/logout")
   public ResponseEntity<Void> logout(HttpServletRequest request) {
-    String token = request.getHeader("Authorization").replace("Bearer", "").trim();
+    String token = extractToken(request);
     sessionService.logout(token);
     return ResponseEntity.ok().build();
   }
@@ -40,8 +40,16 @@ public class LoginController {
   @SecurityRequirement(name = "bearerAuth")
   @GetMapping("/userinfo")
   public ResponseEntity<UserinfoDTO> userInfo(HttpServletRequest request) {
-    String token = request.getHeader("Authorization").replace("Bearer", "").trim();
+    String token = extractToken(request);
     return ResponseEntity.ok(sessionService.getLoginUserInfo(token));
+  }
+
+  private String extractToken(HttpServletRequest request) {
+    String authorization = request.getHeader("Authorization");
+    if (authorization != null && authorization.startsWith("Bearer ")) {
+      return authorization.substring(7).trim();
+    }
+    return authorization != null ? authorization.trim() : "";
   }
 
   record LoginRequest(@NotBlank String username, @NotBlank String password) {

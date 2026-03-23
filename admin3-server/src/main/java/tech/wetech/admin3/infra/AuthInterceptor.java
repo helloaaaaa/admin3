@@ -29,11 +29,12 @@ public class AuthInterceptor implements HandlerInterceptor {
 
   @Override
   public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-    if (request.getHeader("Authorization") == null) {
+    String authorization = request.getHeader("Authorization");
+    if (authorization == null || !authorization.startsWith("Bearer ")) {
       log.warn("Request uri {} {} is unauthorized", request.getMethod(), request.getRequestURI());
       throw new BusinessException(CommonResultStatus.UNAUTHORIZED);
     }
-    String token = request.getHeader("Authorization").replace("Bearer", "").trim();
+    String token = authorization.substring(7).trim();
     if (!sessionService.isLogin(token)) {
       throw new BusinessException(CommonResultStatus.UNAUTHORIZED, "未登录");
     }

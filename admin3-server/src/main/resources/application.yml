@@ -11,9 +11,9 @@ spring:
     name: admin3
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://127.0.0.1:3306/admin3?characterEncoding=utf8
+    url: jdbc:mysql://gz-cdb-rh50u3k3.sql.tencentcdb.com:26324/admin3?characterEncoding=utf8
     username: root
-    password: 123456
+    password: 1qaz@WSX3edc@123
   sql:
     init:
       encoding: utf8
