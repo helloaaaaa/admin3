@@ -9,7 +9,7 @@ export function getUserList(data: { page: number; size: number; username?: strin
     });
 };
 
-export function createUser(data: { username: string; gender: string; avatar: string; }) {
+export function createUser(data: { username: string; gender: string; avatar: string; organizationId: number }) {
     return request({
         url: `${BASE_URI}/users`,
         method: 'post',

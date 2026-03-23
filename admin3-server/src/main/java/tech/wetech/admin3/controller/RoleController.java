@@ -1,5 +1,6 @@
 package tech.wetech.admin3.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.domain.Pageable;
@@ -23,6 +24,7 @@ import java.util.Set;
 /**
  * @author cjbi
  */
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/roles")
 public class RoleController {

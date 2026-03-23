@@ -25,7 +25,7 @@ public class LoginController {
   }
 
   @PostMapping("/login")
-  private ResponseEntity<UserinfoDTO> login(@RequestBody @Valid LoginRequest request) {
+  public ResponseEntity<UserinfoDTO> login(@RequestBody @Valid LoginRequest request) {
     return ResponseEntity.ok(sessionService.login(request.username(), request.password()));
   }
 

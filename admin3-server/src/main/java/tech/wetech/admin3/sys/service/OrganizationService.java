@@ -19,13 +19,15 @@ import java.util.stream.Collectors;
 /**
  * @author cjbi
  */
-@Repository
+@Service
 public class OrganizationService {
 
   private final OrganizationRepository organizationRepository;
+  private final UserRepository userRepository;
 
   public OrganizationService(OrganizationRepository organizationRepository, UserRepository userRepository) {
     this.organizationRepository = organizationRepository;
+    this.userRepository = userRepository;
   }
 
   public Organization findOrganization(Long id) {

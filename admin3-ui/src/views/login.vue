@@ -73,7 +73,6 @@ const submitForm = (formEl: FormInstance | undefined) => {
         localStorage.setItem('token', res.data.token);
         router.push('/');
         basicStore.setUserinfo(res.data);
-      });
 
     } else {
       ElMessage.error('登录失败');
